@@ -2,6 +2,7 @@ on:
   workflow_call:
   schedule:
     - cron: '01 22 * * *' # 22:01
+  workflow_dispatch:
 
 jobs:
   set-plugin-tag:
