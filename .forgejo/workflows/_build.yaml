@@ -25,7 +25,7 @@ jobs:
           echo "package-name:   ${{ inputs.package-name }}"
           echo "target-tag:     ${{ inputs.target-tag }}"
           echo "gotify-version: ${{ inputs.gotify-version }}"
-          echo "gp-version:     ${{ inputs.go-version }}"
+          echo "go-version:     ${{ inputs.go-version }}"
       - name: Check if update is required
         id: check
         run: |
@@ -56,7 +56,9 @@ jobs:
       DOCKER_HOST: unix:///var/lib/docker.sock
     steps:
       - name: Install dependencies
-        run: apk add --no-cache bash git nodejs jq make go curl
+        run: apk add --update --no-cache bash git nodejs jq make go curl
+      - name: Print installed go version
+        run: go version
       - name: Checkout
         uses: actions/checkout@v6
         with:
