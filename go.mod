@@ -3,7 +3,7 @@ module git.leon.wtf/leon/gotify-webhook-plugin
 go 1.27.4
 
 require (
-	github.com/gin-gonic/gin v1.12.0
+	github.com/gin-gonic/gin v1.13.0
 	github.com/gotify/plugin-api v1.0.0
 )
 
